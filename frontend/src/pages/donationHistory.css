@@ -1,0 +1,529 @@
+
+/* =================================
+   BLOOD DONATION HISTORY PAGE
+================================= */
+
+.donation-container {
+  min-height: 100vh;
+  padding: 38px 45px;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 10% 10%, #ffe1e8, transparent 30%),
+    radial-gradient(circle at 90% 80%, #fce0e5, transparent 30%),
+    linear-gradient(135deg, #fff7f8, #fffafa, #fff0f3);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #252b36;
+  box-sizing: border-box;
+}
+
+.donation-container * {
+  box-sizing: border-box;
+}
+
+/* =================================
+   MEDICAL DECORATIVE BACKGROUND
+================================= */
+
+.donation-container::before {
+  content: "🩺       ♥       ✚       🩸       ⚕       🩺\A     ✚       🩸       ♥       🩺       ✚\A ♥       ⚕       🩺       ✚       🩸       ♥\A     🩺       ♥       ✚       ⚕       🩸";
+  white-space: pre;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  color: #c62845;
+  opacity: 0.13;
+  font-size: 34px;
+  line-height: 150px;
+  letter-spacing: 14px;
+  word-spacing: 10px;
+}
+
+/* Heartbeat decoration */
+.donation-container::after {
+  content: "♡ ─────╱╲────╱╲──── ♥ ─────╱╲────╱╲────";
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  z-index: -1;
+  pointer-events: none;
+  color: #d65b72;
+  opacity: 0.17;
+  font-size: 25px;
+  white-space: nowrap;
+}
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.donation-header {
+  margin-bottom: 28px;
+}
+
+.donation-header h1 {
+  color: #981b2c;
+  font-size: 32px;
+  font-weight: 750;
+  margin: 0 0 8px;
+}
+
+.donation-header p {
+  color: #77808e;
+  font-size: 15px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =================================
+   STATISTICS
+================================= */
+
+.donation-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.94);
+  padding: 24px 28px;
+  border: 1px solid #f5dce1;
+  border-left: 5px solid #c62828;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(30,35,50,0.05);
+  transition: 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(30,35,50,0.08);
+}
+
+.stat-card h3 {
+  color: #727987;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.stat-card h2 {
+  color: #c62828;
+  font-size: 34px;
+  font-weight: 750;
+  margin: 12px 0 0;
+}
+
+/* =================================
+   HISTORY SECTIONS
+================================= */
+
+.history-section {
+  background: rgba(255,255,255,0.96);
+  padding: 26px;
+  margin-bottom: 25px;
+  border: 1px solid #f1dfe2;
+  border-radius: 13px;
+  box-shadow: 0 5px 18px rgba(190,50,70,0.06);
+  overflow-x: auto;
+}
+
+.history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.history-heading h2 {
+  color: #303744;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.add-donation-btn,
+.save-donation-btn {
+  background: #b42332;
+  color: #ffffff;
+  border: none;
+  padding: 11px 19px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  transition: 0.2s ease;
+}
+
+.add-donation-btn:hover,
+.save-donation-btn:hover {
+  background: #8f1928;
+  transform: translateY(-1px);
+}
+
+.add-donation-btn:disabled,
+.save-donation-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =================================
+   DONATION FORM
+================================= */
+
+.donation-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  max-width: 760px;
+  padding: 23px;
+  margin-bottom: 25px;
+  background: #fffafb;
+  border: 1px solid #f0dfe2;
+  border-radius: 11px;
+}
+
+.donation-form h3 {
+  grid-column: 1 / -1;
+  color: #a51e2c;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.donation-form label {
+  font-size: 13px;
+  font-weight: 650;
+  color: #444d5a;
+  align-self: end;
+}
+
+.donation-form input,
+.donation-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dfe2e8;
+  border-radius: 7px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #303744;
+}
+
+.donation-form input:focus,
+.donation-form select:focus {
+  outline: none;
+  border-color: #c62828;
+  box-shadow: 0 0 0 3px rgba(198,40,40,0.08);
+}
+
+.donation-form .save-donation-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 8px;
+}
+
+/* =================================
+   SEARCH AND FILTERS
+================================= */
+
+.donation-search {
+  display: grid;
+  grid-template-columns: minmax(200px,1.8fr) minmax(150px,1fr) minmax(150px,1fr);
+  gap: 13px;
+  margin: 0 0 20px;
+}
+
+.donation-search input,
+.donation-search select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid #dfe2e8;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #303744;
+  font-size: 13px;
+}
+
+.donation-search input:focus,
+.donation-search select:focus {
+  outline: none;
+  border-color: #c62828;
+  box-shadow: 0 0 0 3px rgba(198,40,40,0.08);
+}
+
+/* =================================
+   TABLE
+================================= */
+
+.history-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.history-table th {
+  background: #fff1f2;
+  color: #981b2c;
+  padding: 15px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid #f1dfe2;
+  white-space: nowrap;
+}
+
+.history-table td {
+  color: #4d5664;
+  padding: 15px 16px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid #f0f0f2;
+}
+
+.history-table tbody tr:hover {
+  background: #fffafb;
+}
+
+.history-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =================================
+   STATUS
+================================= */
+
+.status-completed {
+  color: #16834b !important;
+  font-weight: 700;
+}
+
+.status-pending {
+  color: #c27a13 !important;
+  font-weight: 700;
+}
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.edit-btn,
+.delete-btn,
+.track-btn {
+  border: none;
+  padding: 8px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  margin: 3px 4px 3px 0;
+  transition: 0.2s ease;
+}
+
+.edit-btn {
+  background: #eaf2ff;
+  color: #2563a6;
+}
+
+.edit-btn:hover {
+  background: #d5e5ff;
+}
+
+.delete-btn {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.delete-btn:hover {
+  background: #ffdddd;
+}
+
+.track-btn {
+  background: #eaf7ef;
+  color: #16834b;
+}
+
+.track-btn:hover {
+  background: #d5f0df;
+}
+
+/* =================================
+   TRACKING SECTION
+================================= */
+
+.tracking-section {
+  padding: 22px;
+  margin-bottom: 23px;
+  background: #fffafb;
+  border: 1px solid #f0dfe2;
+  border-radius: 11px;
+}
+
+.tracking-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.tracking-heading h3 {
+  color: #981b2c;
+  font-size: 17px;
+  margin: 0;
+}
+
+.tracking-heading button {
+  padding: 7px 13px;
+  border: none;
+  border-radius: 6px;
+  background: #fff0f0;
+  color: #b42332;
+  cursor: pointer;
+}
+
+.tracking-section > p {
+  color: #505968;
+  font-size: 13px;
+  margin: 9px 0;
+}
+
+.tracking-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.tracking-stage {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 150px;
+}
+
+.stage-done,
+.stage-waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.stage-done {
+  background: #dcf5e6;
+  color: #16834b;
+}
+
+.stage-waiting {
+  background: #eeeeF2;
+  color: #747987;
+}
+
+.tracking-stage strong {
+  font-size: 13px;
+  color: #303744;
+}
+
+.tracking-stage p {
+  margin: 3px 0 0;
+  color: #858b98;
+  font-size: 12px;
+}
+
+/* =================================
+   EMPTY AND LOADING MESSAGES
+================================= */
+
+.history-section > p {
+  color: #77808e;
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.history-table td[colspan="4"],
+.history-table td[colspan="5"] {
+  text-align: center;
+  color: #858b98;
+  padding: 25px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+  .donation-container {
+    padding: 28px 22px;
+  }
+
+  .donation-search {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .donation-search input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .donation-container {
+    padding: 20px 13px;
+  }
+
+  .donation-header h1 {
+    font-size: 27px;
+  }
+
+  .donation-stats {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .history-section {
+    padding: 17px;
+    margin-bottom: 18px;
+  }
+
+  .history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .donation-search {
+    grid-template-columns: 1fr;
+  }
+
+  .donation-search input {
+    grid-column: auto;
+  }
+
+  .donation-form {
+    grid-template-columns: 1fr;
+    padding: 17px;
+  }
+
+  .donation-form h3,
+  .donation-form .save-donation-btn {
+    grid-column: auto;
+  }
+
+  .tracking-timeline {
+    flex-direction: column;
+  }
+}
